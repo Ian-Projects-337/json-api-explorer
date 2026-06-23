@@ -10,3 +10,8 @@ const fetchButton = document.getElementById("fetchButton");
 const error = document.getElementById("error");
 const postList = document.getElementById("postList");
 
+fetch("https://jsonplaceholder.typicode.com/posts").then(response => {
+  response.json().then(data => {
+    console.log(data); // to see how the data is loaded
+  })
+})
