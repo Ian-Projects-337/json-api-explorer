@@ -11,7 +11,22 @@ const error = document.getElementById("error");
 const postList = document.getElementById("postList");
 
 fetch("https://jsonplaceholder.typicode.com/posts").then(response => {
-  response.json().then(data => {
-    console.log(data); // to see how the data is loaded
-  })
+  response.json()
+    .then(data => {
+      console.log(data); // to see how the data is loaded
+      fetchButton.addEventListener("click", () => {
+        postList.innerHTML = ""; // clear existing content
+
+        for (let i = 0; i < 5; i++) {
+          const h3 = document.createElement("h3"); // create h3 element
+          h3.textContent = data[i].title;
+
+          const p = document.createElement("p");
+          p.textContent = data[i].body;
+
+          postList.appendChild(h3); // added text content to h3 element 
+          postList.appendChild(p);
+        }
+      });
+    })
 })
