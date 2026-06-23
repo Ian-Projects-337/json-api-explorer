@@ -10,30 +10,47 @@ const fetchButton = document.getElementById("fetchButton");
 const error = document.getElementById("error");
 const postList = document.getElementById("postList");
 
-fetch("https://jsonplaceholder.typicode.com/posts").then(response => {
-  response.json()
-    .then(data => {
-      console.log(data); // to see how the data is loaded
-      fetchButton.addEventListener("click", () => {
-        postList.innerHTML = `<h1>Loading...</h1>
-        `;
+fetch("https://jsonplaceholder.typicode.com/postsxxx")
+  .then(response => {
 
-        setTimeout(() => { // added a second delay from posts loading
+    if (!response.ok) {
+      throw new Error("Network response was not ok");
+    }
 
-          postList.innerHTML = ""; // clear existing content
-          for (let i = 0; i < 5; i++) {
-            const h3 = document.createElement("h3"); // create h3 element
-            h3.textContent = data[i].title;
+    return response.json();
 
-            const p = document.createElement("p");
-            p.textContent = data[i].body;
+  })
+  .then(data => {
 
-            postList.appendChild(h3); // added text content to h3 element 
-            postList.appendChild(p);
+    console.log(data);
 
-          }
-        }, 1000);
+    fetchButton.addEventListener("click", () => {
 
-      });
-    })
-})
+      postList.innerHTML = "<h1>Loading...</h1>";
+      error.textContent = "";
+
+      setTimeout(() => {
+
+        postList.innerHTML = "";
+
+        for (let i = 0; i < 5; i++) {
+
+          const h3 = document.createElement("h3");
+          h3.textContent = data[i].title;
+
+          const p = document.createElement("p");
+          p.textContent = data[i].body;
+
+          postList.appendChild(h3);
+          postList.appendChild(p);
+        }
+
+      }, 1000);
+
+    });
+
+  })
+  .catch(err => {
+    error.innerHTML = `<span>Error loading messages</span>`;
+    console.error(err);
+  });
