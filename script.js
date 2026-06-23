@@ -63,7 +63,7 @@ postForm.addEventListener("submit", (event) => { // make sure to add event param
   const body = bodyInput.value;
 
   fetch("https://jsonplaceholder.typicode.com/posts", {
-    method: "POxST", // replaces default 
+    method: "POST", // replaces default 
     body: JSON.stringify({ // turns user data into a string
       title,
       body
