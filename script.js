@@ -51,6 +51,5 @@ fetch("https://jsonplaceholder.typicode.com/postsxxx")
 
   })
   .catch(err => {
-    error.innerHTML = `<span>Error loading messages</span>`;
-    console.error(err);
+    error.innerHTML = "Error loading posts: " + err.message;
   });
